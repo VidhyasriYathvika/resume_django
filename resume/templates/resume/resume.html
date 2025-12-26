@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ profile.name }} | Resume</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<!-- ===== MOBILE STICKY HEADER ===== -->
+<header class="mobile-header">
+    <span>{{ profile.name }}</span>
+    <button id="darkModeToggle" class="dark-toggle">🌙</button>
+</header>
+
+<!-- ===== MAIN CONTAINER ===== -->
+<div class="container resume-box my-4">
+
+    <!-- ===== BASIC INFO ===== -->
+    <div class="text-center">
+        <h1 class="name">{{ profile.name }}</h1>
+        <p class="role">{{ profile.role }}</p>
+        <p class="summary">{{ profile.summary }}</p>
+
+        {% if profile.resume_pdf %}
+        <a href="{{ profile.resume_pdf.url }}"
+           class="btn btn-dark btn-sm mt-2"
+           download>
+            Download Resume (PDF)
+        </a>
+        {% endif %}
+    </div>
+
+    <hr>
+
+    <!-- ===== EDUCATION ===== -->
+    <h5 class="section-title edu">Education</h5>
+    {% for edu in education %}
+    <div class="experience-box">
+        <strong>{{ edu.degree }}</strong><br>
+        {{ edu.institution }} ({{ edu.year }})
+    </div>
+    {% endfor %}
+
+    <!-- ===== SKILLS ===== -->
+    <h5 class="section-title skills-title">Skills</h5>
+    <div class="skills">
+        {% for skill in skills %}
+        <span class="badge">{{ skill.name }}</span>
+        {% endfor %}
+    </div>
+
+    <!-- ===== PROJECTS ===== -->
+    <h5 class="section-title projects">Projects</h5>
+    {% for project in projects %}
+    <div class="project-box">
+        <strong>{{ project.title }}</strong>
+        <p>{{ project.description }}</p>
+    </div>
+    {% endfor %}
+
+    <!-- ===== EXPERIENCE ===== -->
+    <h5 class="section-title experience">Experience</h5>
+    {% for exp in experience %}
+    <div class="experience-box">
+        <strong>{{ exp.role }}</strong> – {{ exp.company }} ({{ exp.duration }})
+        <p>{{ exp.description }}</p>
+    </div>
+    {% endfor %}
+
+    <!-- ===== CERTIFICATES ===== -->
+    <h5 class="section-title certificates">Certificates</h5>
+    {% for cert in certificates %}
+    <div class="certificate-box">
+        <strong>{{ cert.title }}</strong><br>
+        {{ cert.issuer }}<br>
+
+        {% if cert.certificate_file %}
+        <a href="{{ cert.certificate_file.url }}" target="_blank">
+            View Certificate
+        </a>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <!-- ===== PROFILES (END) ===== -->
+    <h5 class="section-title profiles">Profiles</h5>
+    <div class="profile-links">
+        {% if profile.linkedin %}
+        <a href="{{ profile.linkedin }}" target="_blank">
+            <i class="bi bi-linkedin"></i> LinkedIn
+        </a>
+        {% endif %}
+
+        {% if profile.github %}
+        <a href="{{ profile.github }}" target="_blank">
+            <i class="bi bi-github"></i> GitHub
+        </a>
+        {% endif %}
+    </div>
+
+    <!-- ===== DOWNLOAD ZIP (VERY END) ===== -->
+    <div class="text-center mt-4">
+        <a href="{% url 'download_portfolio' %}"
+           class="btn btn-outline-primary btn-sm">
+            Download Full Portfolio (ZIP)
+        </a>
+    </div>
+
+</div>
+
+<!-- ===== DARK MODE SCRIPT ===== -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const toggle = document.getElementById("darkModeToggle");
+
+    if (localStorage.getItem("darkMode") === "on") {
+        document.body.classList.add("dark");
+    }
+
+    toggle.addEventListener("click", function () {
+        document.body.classList.toggle("dark");
+        localStorage.setItem(
+            "darkMode",
+            document.body.classList.contains("dark") ? "on" : "off"
+        );
+    });
+});
+</script>
+
+</body>
+</html>

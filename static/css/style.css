@@ -1,0 +1,294 @@
+/* =========================
+   GLOBAL
+========================= */
+:root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --text: #222;
+    --muted: #6b7280;
+    --accent: #4f46e5;
+    --border: #e5e7eb;
+}
+
+body {
+    background: var(--bg);
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
+    background-color: #2563eb;
+    opacity: 1.5;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.resume-box {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* =========================
+   HEADER
+========================= */
+.name {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.role {
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.summary {
+    margin-top: 14px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+/* =========================
+   SOCIAL LINKS
+========================= */
+.social-links {
+    margin-top: 8px;
+}
+
+.social-links a {
+    display: inline-block;
+    margin: 4px 8px;
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 20px;
+    text-decoration: none;
+    background: rgba(79,70,229,0.1);
+    color: var(--accent);
+    transition: all 0.3s;
+}
+
+.social-links a:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* =========================
+   SECTION TITLES
+========================= */
+h5 {
+    margin-top: 28px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* =========================
+   SKILLS
+========================= */
+.skills {
+    margin-top: 10px;
+}
+
+.skills .badge {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin: 4px 6px 0 0;
+}
+
+/* =========================
+   CARDS
+========================= */
+.project-box,
+.experience-box,
+.certificate-box {
+    background: #fafafa;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.project-box:hover,
+.experience-box:hover,
+.certificate-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+}
+
+.project-box strong,
+.experience-box strong,
+.certificate-box strong {
+    font-size: 15px;
+}
+
+/* =========================
+   CERTIFICATE LINK
+========================= */
+.certificate-box a {
+    font-size: 13px;
+    text-decoration: none;
+    color: var(--accent);
+    font-weight: 500;
+}
+
+/* =========================
+   BUTTON
+========================= */
+.btn-dark {
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+}
+
+.btn-dark:hover {
+    background: #4338ca;
+}
+
+/* =========================
+   DARK MODE
+========================= */
+body.dark {
+    --bg: #0f172a;
+    --card: #111827;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --border: #1f2937;
+}
+
+body.dark .project-box,
+body.dark .experience-box,
+body.dark .certificate-box {
+    background: #020617;
+}
+
+/* =========================
+   DARK MODE TOGGLE
+========================= */
+.dark-toggle {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.dark-toggle:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* =========================
+   DESKTOP
+========================= */
+@media (min-width: 992px) {
+    .resume-box {
+        padding: 32px;
+    }
+
+    .name {
+        font-size: 32px;
+    }
+}
+.profile-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.profile-links a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    text-decoration: none;
+    background: rgba(79,70,229,0.1);
+    color: var(--accent);
+    transition: all 0.3s;
+}
+
+.profile-links a:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+.mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mobile-header span {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Hide on desktop */
+@media (min-width: 768px) {
+    .mobile-header {
+        display: none;
+    }
+}
+
+/* ===== COLORFUL SECTION TITLES ===== */
+.section-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-top: 28px;
+    margin-bottom: 10px;
+}
+
+/* Individual colors */
+.section-title.edu {
+    color: #2563eb; /* blue */
+}
+
+.section-title.skills-title {
+    color: #2563eb;; /* green */
+}
+
+.section-title.projects {
+    color: #2563eb;; /* purple */
+}
+
+.section-title.experience {
+    color: #2563eb;; /* orange */
+}
+
+.section-title.certificates {
+    color: #2563eb; /* red */
+}
+
+.section-title.profiles {
+    color:#2563eb; /* teal */
+}
+
+/* Dark mode tweak */
+body.dark .section-title {
+    opacity: 0.95;
+}
